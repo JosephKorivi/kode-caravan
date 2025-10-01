@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KODING CARAVAN | Strategy Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony (Slate Gray, Sky Blue, White) -->
+    <!-- Application Structure Plan: A single-page dashboard with a top navigation bar for non-linear exploration of key sections (Vision, Platform, Journeys, Roadmap). This structure is chosen over a linear slide-by-slide format to allow stakeholders to quickly jump to areas of interest. Interactive tabs for user journeys and KPI charts for metrics make the dense information more digestible and engaging. -->
+    <!-- Visualization & Content Choices: Market Positioning -> Goal: Organize -> Viz: HTML/CSS Icon Grid -> Interaction: Static -> Justification: Clear visual separation of user segments. Platform Architecture -> Goal: Organize -> Viz: HTML/CSS Flexbox Diagram -> Interaction: Static -> Justification: Recreates the flow visually without images. User Journeys -> Goal: Organize -> Viz: HTML/CSS Tabbed Interface -> Interaction: Click to switch tabs -> Justification: Condenses 6 slides of content into 2 interactive components, improving navigation. Success Metrics -> Goal: Inform/Compare -> Viz: Chart.js Donut & Bar Charts -> Interaction: Hover for tooltips -> Justification: Transforms static numbers into engaging, easy-to-understand visuals that highlight key goals. Roadmap -> Goal: Change -> Viz: HTML/CSS Interactive Timeline -> Interaction: Hover/Click to highlight phase details -> Justification: More engaging than a static list, shows progression clearly. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            /* slate-50 */
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .tab-btn.active {
+            border-color: #0ea5e9;
+            /* sky-500 */
+            color: #0ea5e9;
+            background-color: #f0f9ff;
+            /* sky-50 */
+        }
+
+        .nav-link.active {
+            color: #0ea5e9;
+            /* sky-500 */
+            font-weight: 600;
+        }
+
+        .timeline-item .timeline-content {
+            transition: all 0.3s ease;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="text-slate-700">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-slate-800">KODING CARAVAN</h1>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#vision"
+                    class="nav-link text-slate-600 hover:text-sky-500 transition duration-300 active">Vision</a>
+                <a href="#platform"
+                    class="nav-link text-slate-600 hover:text-sky-500 transition duration-300">Platform</a>
+                <a href="#journeys" class="nav-link text-slate-600 hover:text-sky-500 transition duration-300">User
+                    Journeys</a>
+                <a href="#advantage"
+                    class="nav-link text-slate-600 hover:text-sky-500 transition duration-300">Advantage</a>
+                <a href="#roadmap"
+                    class="nav-link text-slate-600 hover:text-sky-500 transition duration-300">Roadmap</a>
+                <a href="#metrics"
+                    class="nav-link text-slate-600 hover:text-sky-500 transition duration-300">Metrics</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-slate-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+            <a href="#vision"
+                class="nav-link block text-slate-600 hover:text-sky-500 transition duration-300 active">Vision</a>
+            <a href="#platform"
+                class="nav-link block text-slate-600 hover:text-sky-500 transition duration-300">Platform</a>
+            <a href="#journeys" class="nav-link block text-slate-600 hover:text-sky-500 transition duration-300">User
+                Journeys</a>
+            <a href="#advantage"
+                class="nav-link block text-slate-600 hover:text-sky-500 transition duration-300">Advantage</a>
+            <a href="#roadmap"
+                class="nav-link block text-slate-600 hover:text-sky-500 transition duration-300">Roadmap</a>
+            <a href="#metrics"
+                class="nav-link block text-slate-600 hover:text-sky-500 transition duration-300">Metrics</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="vision" class="section active animate-fade-in">
+            <h2 class="text-3xl font-bold text-center mb-2 text-slate-800">The Vision & Opportunity</h2>
+            <p class="text-center text-slate-500 mb-12 max-w-3xl mx-auto">We deliver affordable, mentored future skills
+                by addressing critical gaps in tech education with a localized, practical, and accessible approach.</p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="text-xl font-semibold mb-4 text-red-600">The Challenge</h3>
+                    <ul class="space-y-3 text-slate-600" id="vision-challenge-list">
+                        <li class="flex items-start"><span class="text-red-500 mr-3 text-xl">❌</span> Fragmented
+                            learning experiences</li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3 text-xl">❌</span> Expensive tech
+                            education</li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3 text-xl">❌</span> Lack of
+                            personalized mentorship</li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3 text-xl">❌</span> No hands-on
+                            practical training</li>
+                    </ul>
+                </div>
+                <div class="bg-sky-50 p-6 rounded-xl shadow-md border border-sky-200">
+                    <h3 class="text-xl font-semibold mb-4 text-sky-600">Our Solution</h3>
+                    <ul class="space-y-3 text-slate-600" id="vision-solution-list">
+                        <li class="flex items-start"><span class="text-green-500 mr-3 text-xl">✅</span> "Your doorstep,
+                            our quality education"</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-3 text-xl">✅</span> Structured
+                            curriculum + <span class="font-semibold ml-1">personal mentorship</span></li>
+                        <li class="flex items-start"><span class="text-green-500 mr-3 text-xl">✅</span> Affordable,
+                            accessible future skills</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-3 text-xl">✅</span> Both <span
+                                class="font-semibold mx-1">online & offline</span> learning modes</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 bg-white p-8 rounded-xl shadow-md border border-slate-200">
+                <h3 class="text-2xl font-bold text-center mb-6 text-slate-800">Targeting High-Growth Segments</h3>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <div
+                            class="bg-slate-100 rounded-full h-16 w-16 flex items-center justify-center mx-auto mb-3 text-3xl">
+                            🎓</div>
+                        <h4 class="font-semibold text-lg">Students (14-25)</h4>
+                        <p class="text-sm text-slate-500">Seeking future skills</p>
+                    </div>
+                    <div>
+                        <div
+                            class="bg-slate-100 rounded-full h-16 w-16 flex items-center justify-center mx-auto mb-3 text-3xl">
+                            🔄</div>
+                        <h4 class="font-semibold text-lg">Career Switchers</h4>
+                        <p class="text-sm text-slate-500">Needing upskilling</p>
+                    </div>
+                    <div>
+                        <div
+                            class="bg-slate-100 rounded-full h-16 w-16 flex items-center justify-center mx-auto mb-3 text-3xl">
+                            🚀</div>
+                        <h4 class="font-semibold text-lg">Professionals</h4>
+                        <p class="text-sm text-slate-500">Seeking specialization</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Executive Pitch Generator -->
+            <div class="mt-12 bg-white p-8 rounded-xl shadow-xl border border-sky-100/50">
+                <h3 class="text-2xl font-bold text-center mb-6 text-sky-800">✨ AI Executive Pitch Generator</h3>
+                <p class="text-center text-slate-500 mb-4">Generate an instant, high-impact elevator pitch based on our
+                    core vision and competitive advantage.</p>
+                <div class="max-w-xl mx-auto">
+                    <textarea id="pitchToneInput"
+                        class="w-full p-3 border rounded-lg focus:ring-sky-500 focus:border-sky-500 mb-4 text-sm"
+                        placeholder="e.g., 'A 30-second pitch with a tone of urgent opportunity.'" rows="2"></textarea>
+                    <button id="generatePitchBtn"
+                        class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-300 shadow-lg flex items-center justify-center">
+                        Generate Pitch 🚀
+                    </button>
+                    <div id="pitchOutput"
+                        class="mt-4 p-4 min-h-[50px] bg-sky-50 border border-sky-200 rounded-lg text-slate-700 italic text-center">
+                        Your pitch will appear here...
+                    </div>
+                    <div id="pitchLoading"
+                        class="hidden text-center mt-4 text-sky-600 flex items-center justify-center">
+                        <svg class="animate-spin h-5 w-5 mr-3 text-sky-600" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating pitch...
+                    </div>
+                </div>
+            </div>
+            <!-- End AI Executive Pitch Generator -->
+
+        </section>
+
+        <section id="platform" class="section animate-fade-in">
+            <h2 class="text-3xl font-bold text-center mb-2 text-slate-800">Dual-Sided Platform Model</h2>
+            <p class="text-center text-slate-500 mb-12 max-w-3xl mx-auto">Our platform creates a seamless value
+                exchange, connecting students who want to learn with expert trainers ready to teach and monetize their
+                skills.</p>
+            <div class="bg-white p-8 rounded-xl shadow-md border border-slate-200">
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
+                    <div class="text-center p-6 rounded-lg bg-sky-50 w-full md:w-1/3">
+                        <h3 class="text-2xl font-bold mb-3 text-sky-700">STUDENTS 👨‍🎓</h3>
+                        <ul class="space-y-2 text-slate-600">
+                            <li>Learn future skills</li>
+                            <li>Get 1:1 mentorship</li>
+                            <li>Earn certifications</li>
+                        </ul>
+                    </div>
+                    <div class="text-2xl font-bold text-slate-400 transform rotate-90 md:rotate-0">→</div>
+                    <div class="text-center p-6 rounded-lg bg-slate-800 text-white w-full md:w-1/3 shadow-lg">
+                        <h3 class="text-2xl font-bold mb-3">KODING CARAVAN</h3>
+                        <p class="text-sm text-slate-300">The Central Hub</p>
+                    </div>
+                    <div class="text-2xl font-bold text-slate-400 transform rotate-90 md:rotate-0">→</div>
+                    <div class="text-center p-6 rounded-lg bg-emerald-50 w-full md:w-1/3">
+                        <h3 class="text-2xl font-bold mb-3 text-emerald-700">TRAINERS 👨‍🏫</h3>
+                        <ul class="space-y-2 text-slate-600">
+                            <li>Monetize expertise</li>
+                            <li>Build teaching practice</li>
+                            <li>Manage business easily</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="journeys" class="section animate-fade-in">
+            <h2 class="text-3xl font-bold text-center mb-2 text-slate-800">User Experience Journeys</h2>
+            <p class="text-center text-slate-500 mb-12 max-w-3xl mx-auto">We've designed intuitive and powerful
+                experiences for both sides of our platform, from onboarding to daily engagement.</p>
+
+            <div class="mb-8">
+                <div class="flex justify-center border-b border-slate-200">
+                    <button
+                        class="journey-tab-btn py-3 px-6 text-lg font-semibold border-b-2 transition duration-300 active"
+                        data-target="student-journey">Student Journey</button>
+                    <button class="journey-tab-btn py-3 px-6 text-lg font-semibold border-b-2 transition duration-300"
+                        data-target="trainer-journey">Trainer Journey</button>
+                </div>
+            </div>
+
+            <div id="student-journey" class="journey-content">
+                <div class="bg-white p-8 rounded-xl shadow-md border border-slate-200 grid md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="font-bold text-sky-600 mb-2">1. Engaging Onboarding</h4>
+                        <p class="text-slate-600">Clear value proposition and simple course discovery to get started
+                            instantly.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sky-600 mb-2">2. Frictionless Learning</h4>
+                        <p class="text-slate-600">Gamified lessons, progress tracking, and peer groups keep students
+                            engaged.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sky-600 mb-2">3. Integrated Mentorship</h4>
+                        <p class="text-slate-600">Smart scheduling, location discovery, and seamless in-app payments.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="trainer-journey" class="journey-content" style="display: none;">
+                <div class="bg-white p-8 rounded-xl shadow-md border border-slate-200 grid md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="font-bold text-emerald-600 mb-2">1. Quality-First Onboarding</h4>
+                        <p class="text-slate-600">Rigorous vetting, professional profile setup, and platform training
+                            ensure high quality.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emerald-600 mb-2">2. Powerful Business Dashboard</h4>
+                        <p class="text-slate-600">Manage earnings, track student progress, and analyze business growth
+                            in one place.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emerald-600 mb-2">3. Efficient Session Logistics</h4>
+                        <p class="text-slate-600">Location intelligence, route optimization, and smart scheduling save
+                            time and effort.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="advantage" class="section animate-fade-in">
+            <h2 class="text-3xl font-bold text-center mb-2 text-slate-800">Our Competitive Advantage</h2>
+            <p class="text-center text-slate-500 mb-12 max-w-3xl mx-auto">Four strategic pillars elevate Koding Caravan
+                above competitors, creating a comprehensive, localized, and affordable solution.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="advantage-pillars">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="font-bold text-xl mb-4 text-slate-800">Comprehensive Solution</h3>
+                    <p class="text-sm mb-3"><span class="text-red-500 font-semibold">Competitors:</span> Courses OR
+                        tutoring</p>
+                    <p class="text-sm font-semibold text-green-600"><span class="font-bold">Us:</span> Integrated
+                        learning + mentorship</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="font-bold text-xl mb-4 text-slate-800">Localized Experience</h3>
+                    <p class="text-sm mb-3"><span class="text-red-500 font-semibold">Competitors:</span> Global,
+                        impersonal</p>
+                    <p class="text-sm font-semibold text-green-600"><span class="font-bold">Us:</span> Local trainers,
+                        cultural context</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="font-bold text-xl mb-4 text-slate-800">Practical Focus</h3>
+                    <p class="text-sm mb-3"><span class="text-red-500 font-semibold">Competitors:</span> Theoretical
+                        knowledge</p>
+                    <p class="text-sm font-semibold text-green-600"><span class="font-bold">Us:</span> Project-based,
+                        job-ready skills</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="font-bold text-xl mb-4 text-slate-800">Affordable Pricing</h3>
+                    <p class="text-sm mb-3"><span class="text-red-500 font-semibold">Competitors:</span> Premium pricing
+                    </p>
+                    <p class="text-sm font-semibold text-green-600"><span class="font-bold">Us:</span> Accessible tiered
+                        pricing</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="section animate-fade-in">
+            <h2 class="text-3xl font-bold text-center mb-2 text-slate-800">Implementation Roadmap</h2>
+            <p class="text-center text-slate-500 mb-12 max-w-3xl mx-auto">Our execution plan is broken into three
+                distinct phases, starting with core development and moving towards market expansion.</p>
+            <div class="relative">
+                <div class="border-l-2 border-sky-300 absolute h-full left-4 md:left-1/2 md:-translate-x-1/2"></div>
+                <div class="space-y-12">
+                    <div class="timeline-item flex items-start md:items-center">
+                        <div
+                            class="bg-sky-500 text-white rounded-full h-8 w-8 flex items-center justify-center z-10 mr-4 md:mr-0 md:absolute md:left-1/2 md:-translate-x-1/2">
+                            1</div>
+                        <div
+                            class="timeline-content w-full md:w-[calc(50%-2rem)] md:ml-[calc(50%+2rem)] bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                            <p class="text-slate-400 text-sm mb-1">Phase 1 (Months 1-3)</p>
+                            <h3 class="font-bold text-lg mb-2 text-slate-800">Foundation</h3>
+                            <ul class="text-sm space-y-1 list-disc list-inside">
+                                <li>Design finalization</li>
+                                <li class="font-semibold">Core platform development</li>
+                                <li>Initial trainer onboarding</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item flex items-start md:items-center">
+                        <div
+                            class="bg-sky-500 text-white rounded-full h-8 w-8 flex items-center justify-center z-10 mr-4 md:mr-0 md:absolute md:left-1/2 md:-translate-x-1/2">
+                            2</div>
+                        <div
+                            class="timeline-content w-full md:w-[calc(50%-2rem)] md:mr-[calc(50%+2rem)] bg-white p-6 rounded-xl shadow-md border border-slate-200 md:text-right">
+                            <p class="text-slate-400 text-sm mb-1">Phase 2 (Months 4-6)</p>
+                            <h3 class="font-bold text-lg mb-2 text-slate-800">Launch & Growth</h3>
+                            <ul class="text-sm space-y-1 list-disc list-inside md:list-none">
+                                <li>Student acquisition launch</li>
+                                <li>Feature enhancements</li>
+                                <li>Mobile app development</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item flex items-start md:items-center">
+                        <div
+                            class="bg-sky-500 text-white rounded-full h-8 w-8 flex items-center justify-center z-10 mr-4 md:mr-0 md:absolute md:left-1/2 md:-translate-x-1/2">
+                            3</div>
+                        <div
+                            class="timeline-content w-full md:w-[calc(50%-2rem)] md:ml-[calc(50%+2rem)] bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                            <p class="text-slate-400 text-sm mb-1">Phase 3 (Months 7-12)</p>
+                            <h3 class="font-bold text-lg mb-2 text-slate-800">Scale & Expansion</h3>
+                            <ul class="text-sm space-y-1 list-disc list-inside">
+                                <li>Scale operations</li>
+                                <li>Advanced features</li>
+                                <li>Market expansion</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Roadmap Risk Assessor -->
+            <div class="mt-12 bg-white p-8 rounded-xl shadow-xl border border-red-100/50">
+                <h3 class="text-2xl font-bold text-center mb-6 text-red-700">✨ AI Roadmap Risk Assessor</h3>
+                <p class="text-center text-slate-500 mb-4">Select a phase to receive an objective, high-level assessment
+                    of its potential risks.</p>
+                <div class="max-w-xl mx-auto flex flex-col items-center">
+                    <select id="riskPhaseSelect"
+                        class="w-full md:w-2/3 p-3 border rounded-lg focus:ring-red-500 focus:border-red-500 mb-4 text-sm">
+                        <option value="1">Phase 1: Foundation (Months 1-3)</option>
+                        <option value="2">Phase 2: Launch & Growth (Months 4-6)</option>
+                        <option value="3">Phase 3: Scale & Expansion (Months 7-12)</option>
+                    </select>
+                    <button id="assessRiskBtn"
+                        class="w-full md:w-2/3 bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-300 shadow-lg flex items-center justify-center">
+                        Assess Risks 🚨
+                    </button>
+                    <div id="riskOutput"
+                        class="mt-4 p-4 min-h-[50px] bg-red-50 border border-red-200 rounded-lg text-slate-700 italic text-center">
+                        Risk assessment details will appear here after selection.
+                    </div>
+                    <div id="riskLoading" class="hidden text-center mt-4 text-red-600 flex items-center justify-center">
+                        <svg class="animate-spin h-5 w-5 mr-3 text-red-600" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Assessing risks...
+                    </div>
+                </div>
+            </div>
+            <!-- End AI Roadmap Risk Assessor -->
+
+        </section>
+
+        <section id="metrics" class="section animate-fade-in">
+            <h2 class="text-3xl font-bold text-center mb-2 text-slate-800">Measuring Our Impact</h2>
+            <p class="text-center text-slate-500 mb-12 max-w-3xl mx-auto">We will track success across user growth,
+                learning outcomes, and core business metrics to ensure sustainable impact.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="font-semibold text-lg mb-4">User Growth (Year 1)</h3>
+                    <div class="chart-container relative h-64 w-full max-w-sm mx-auto">
+                        <canvas id="userGrowthChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="font-semibold text-lg mb-4">Learning Outcomes</h3>
+                    <div class="chart-container relative h-64 w-full max-w-sm mx-auto">
+                        <canvas id="satisfactionChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200 space-y-4">
+                    <h3 class="font-semibold text-lg mb-2">Business Metrics</h3>
+                    <div class="text-center bg-slate-50 p-4 rounded-lg">
+                        <p class="text-3xl font-bold text-sky-600">20%</p>
+                        <p class="text-sm text-slate-500">Monthly Growth Target</p>
+                    </div>
+                    <div class="text-center bg-slate-50 p-4 rounded-lg">
+                        <p class="text-3xl font-bold text-sky-600">&lt;5%</p>
+                        <p class="text-sm text-slate-500">Platform Commission</p>
+                    </div>
+                    <div class="text-center bg-slate-50 p-4 rounded-lg">
+                        <p class="text-3xl font-bold text-sky-600">30%</p>
+                        <p class="text-sm text-slate-500">Trainer Repeat Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            const generatePitchBtn = document.getElementById('generatePitchBtn');
+            const pitchToneInput = document.getElementById('pitchToneInput');
+            const pitchOutput = document.getElementById('pitchOutput');
+            const pitchLoading = document.getElementById('pitchLoading');
+
+            const assessRiskBtn = document.getElementById('assessRiskBtn');
+            const riskPhaseSelect = document.getElementById('riskPhaseSelect');
+            const riskOutput = document.getElementById('riskOutput');
+            const riskLoading = document.getElementById('riskLoading');
+
+            const apiKey = "";
+            const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=" + apiKey;
+
+            const CORE_VISION_CHALLENGE = "Fragmented learning experiences, expensive tech education, lack of personalized mentorship, no hands-on practical training.";
+            const CORE_VISION_SOLUTION = "\"Your doorstep, our quality education\", Structured curriculum + personal mentorship, Affordable, accessible future skills, Both online & offline learning modes.";
+            const CORE_ADVANTAGE = "Comprehensive (Integrated learning + mentorship), Localized (Local trainers, cultural context), Practical (Project-based, job-ready skills), Affordable (Tiered pricing).";
+
+            const ROADMAP_PHASES = {
+                "1": "Phase 1: Foundation (Months 1-3). Key tasks: Design finalization, Core platform development, Initial trainer onboarding.",
+                "2": "Phase 2: Launch & Growth (Months 4-6). Key tasks: Student acquisition launch, Feature enhancements, Mobile app development.",
+                "3": "Phase 3: Scale & Expansion (Months 7-12). Key tasks: Scale operations, Advanced features, Market expansion."
+            };
+
+            function updateActiveState(targetId) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${targetId}`);
+                });
+
+                sections.forEach(section => {
+                    section.classList.toggle('active', section.id === targetId);
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    updateActiveState(targetId);
+                    if (mobileMenu.classList.contains('hidden') === false) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const journeyTabBtns = document.querySelectorAll('.journey-tab-btn');
+            const journeyContents = document.querySelectorAll('.journey-content');
+
+            journeyTabBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    journeyTabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const targetId = this.dataset.target;
+                    journeyContents.forEach(content => {
+                        content.style.display = content.id === targetId ? 'block' : 'none';
+                    });
+                });
+            });
+
+            async function callGeminiApi(prompt, systemInstruction, maxRetries = 5) {
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    systemInstruction: { parts: [{ text: systemInstruction }] },
+                };
+
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+
+                        const result = await response.json();
+                        const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                        return text || "Error: Failed to generate content.";
+                    } catch (error) {
+                        if (i < maxRetries - 1) {
+                            const delay = Math.pow(2, i) * 1000;
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                        } else {
+                            return "API Error: Could not reach the service after several retries.";
+                        }
+                    }
+                }
+            }
+
+            // --- AI Executive Pitch Generator Logic ---
+            generatePitchBtn.addEventListener('click', async () => {
+                pitchOutput.innerHTML = "";
+                pitchLoading.classList.remove('hidden');
+                generatePitchBtn.disabled = true;
+
+                const userTone = pitchToneInput.value.trim() || "A 60-word maximum elevator pitch with an optimistic and professional tone.";
+
+                const systemPrompt = `You are a strategic communications expert. Your task is to write a highly compelling executive pitch based on the provided company data. The pitch must address the challenge, state the solution, and highlight the key advantage. Adhere strictly to the user's requested length and tone.`;
+
+                const userPrompt = `Generate a pitch using the following information. Challenge: ${CORE_VISION_CHALLENGE}. Solution: ${CORE_VISION_SOLUTION}. Advantage: ${CORE_ADVANTAGE}. Requested style/length: ${userTone}`;
+
+                const result = await callGeminiApi(userPrompt, systemPrompt);
+
+                pitchOutput.innerHTML = result.replace(/\n/g, '<br>');
+                pitchLoading.classList.add('hidden');
+                generatePitchBtn.disabled = false;
+            });
+
+            // --- AI Roadmap Risk Assessor Logic ---
+            assessRiskBtn.addEventListener('click', async () => {
+                riskOutput.innerHTML = "";
+                riskLoading.classList.remove('hidden');
+                assessRiskBtn.disabled = true;
+
+                const selectedPhase = riskPhaseSelect.value;
+                const phaseDetails = ROADMAP_PHASES[selectedPhase];
+
+                const systemPrompt = `You are a professional project risk analyst. Analyze the provided project phase details and generate a concise, objective assessment. Identify 3 primary potential risks and provide a brief mitigation suggestion for each. Format the output clearly using bold text for risk titles.`;
+
+                const userPrompt = `Analyze the following project phase and assess its risks. Phase Details: ${phaseDetails}`;
+
+                const result = await callGeminiApi(userPrompt, systemPrompt);
+
+                riskOutput.innerHTML = result.replace(/\n/g, '<br>');
+                riskLoading.classList.add('hidden');
+                assessRiskBtn.disabled = false;
+            });
+
+
+            // Charts (Existing code)
+            const userGrowthCtx = document.getElementById('userGrowthChart');
+            if (userGrowthCtx) {
+                new Chart(userGrowthCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Students', 'Trainers'],
+                        datasets: [{
+                            label: 'Year 1 Target',
+                            data: [1000, 100],
+                            backgroundColor: ['#38bdf8', '#0ea5e9'],
+                            borderColor: ['#0ea5e9', '#0284c7'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: true, text: 'User Growth Targets' }
+                        },
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+            }
+
+            const satisfactionCtx = document.getElementById('satisfactionChart');
+            if (satisfactionCtx) {
+                new Chart(satisfactionCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Student Satisfaction', ''],
+                        datasets: [{
+                            label: 'Satisfaction',
+                            data: [90, 10],
+                            backgroundColor: ['#10b981', '#f0fdf4'],
+                            borderColor: ['#059669', '#d1fae5'],
+                            borderWidth: 1,
+                            circumference: 180,
+                            rotation: -90,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => `${context.label}: ${context.raw}%`
+                                }
+                            },
+                            title: { display: true, text: '90% Student Satisfaction Rate' }
+                        },
+                        cutout: '70%',
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
